@@ -9,8 +9,13 @@ from dotenv import load_dotenv
 # Load env vars from .env if present (for local dev)
 load_dotenv()
 
-B2_BUCKET_NAME = os.getenv("B2_BUCKET_NAME")
-B2_ENDPOINT_URL = os.getenv("B2_ENDPOINT_URL")
+B2_REGION = os.getenv("B2_REGION")
+if not B2_REGION and B2_ENDPOINT_URL:
+    # Extract region from endpoint like https://s3.us-east-005.backblazeb2.com
+    try:
+        B2_REGION = B2_ENDPOINT_URL.split("s3.")[1].split(".")[0]
+    except Exception:
+        B2_REGION = "us-east-005"
 AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID")
 AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY")
 
@@ -30,6 +35,7 @@ def get_s3_client():
         _s3_client = boto3.client(
             's3',
             endpoint_url=B2_ENDPOINT_URL,
+            region_name=B2_REGION,
             aws_access_key_id=AWS_ACCESS_KEY_ID,
             aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
             config=Config(
