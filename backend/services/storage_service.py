@@ -9,6 +9,9 @@ from dotenv import load_dotenv
 # Load env vars from .env if present (for local dev)
 load_dotenv()
 
+B2_BUCKET_NAME = os.getenv("B2_BUCKET_NAME")
+B2_ENDPOINT_URL = os.getenv("B2_ENDPOINT_URL")
+
 B2_REGION = os.getenv("B2_REGION")
 if not B2_REGION and B2_ENDPOINT_URL:
     # Extract region from endpoint like https://s3.us-east-005.backblazeb2.com
