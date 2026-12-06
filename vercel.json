@@ -9,13 +9,7 @@
     "backend": {
       "root": "backend",
       "framework": "fastapi",
-      "entrypoint": "main.py",
-      "crons": [
-        {
-          "path": "/api/cron/cleanup",
-          "schedule": "0 0 * * *"
-        }
-      ]
+      "entrypoint": "main.py"
     }
   },
   "rewrites": [
@@ -30,6 +24,12 @@
       "destination": {
         "service": "frontend"
       }
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/cleanup",
+      "schedule": "0 0 * * *"
     }
   ]
 }
